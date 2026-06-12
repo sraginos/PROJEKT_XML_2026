@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizz Banka - Zahtjev za Gotovinski Kredit</title>
+    <link rel="stylesheet" href="banka_styles.css">
+    <script src="skripta.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Rizz Banka d.d.</h1>
+        <p>Brzi online zahtjev za gotovinski kredit</p>
+    </header>
+
+    <div class="content">
+        <div class="form-section">
+            <h2 class="section-title">1. Osobni podaci klijenta</h2>
+            
+            <div class="form-group">
+                <label for="ime">Ime i prezime</label>
+                <input type="text" id="ime" placeholder="Npr. Ivan Horvat" required>
+            </div>
+
+            <div class="form-group">
+                <label for="oib">OIB</label>
+                <input type="text" id="oib" maxlength="11" placeholder="Unesite 11 znamenki OIB-a" required>
+            </div>
+
+            <div class="form-group">
+                <label for="zaposlenje">Status zaposlenja</label>
+                <select id="zaposlenje">
+                    <option value="Neodređeno">Zaposlen na neodređeno</option>
+                    <option value="Određeno">Zaposlen na određeno</option>
+                    <option value="Student">Student / Honorarac</option>
+                    <option value="Umirovljenik">Umirovljenik</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="primanja">Mjesečna primanja (€)</label>
+                <input type="number" id="primanja" placeholder="Npr. 1200" required>
+            </div>
+        </div>
+
+        <div class="calc-section">
+            <h2 class="section-title">2. Kreditni kalkulator</h2>
+            
+            <div class="slider-container">
+                <div class="slider-header">
+                    <label>Iznos kredita</label>
+                    <span class="slider-value" id="iznosValue">5.000 €</span>
+                </div>
+                <input type="range" id="iznos" min="1000" max="40000" step="500" value="5000" oninput="izracunajKredit()">
+            </div>
+
+            <div class="slider-container">
+                <div class="slider-header">
+                    <label>Rok otplate (mjeseci)</label>
+                    <span class="slider-value" id="rokValue">24 mj.</span>
+                </div>
+                <input type="range" id="rok" min="12" max="120" step="6" value="24" oninput="izracunajKredit()">
+            </div>
+
+            <div class="results-box">
+                <div class="result-row">
+                    <span>Godišnja kamatna stopa:</span>
+                    <span id="prikazKamata" style="font-weight: 600;">4.50 % (Fiksna)</span>
+                </div>
+                <div class="result-row">
+                    <span>Mjesečna rata:</span>
+                    <span id="prikazRata" style="font-weight: 600; color: var(--primary);">0.00 €</span>
+                </div>
+                <div class="result-row">
+                    <span>Ukupno za otplatu:</span>
+                    <span id="prikazUkupno">0.00 €</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button type="button" class="btn btn-xml" onclick="obradiZahtjev('xml')">UZMI KREDIT (Generiraj XML)</button>
+            <button type="button" class="btn btn-json" onclick="obradiZahtjev('json')">UZMI KREDIT (Generiraj JSON)</button>
+        </div>
+    </div>
+</div>
+
+<script src="skripta.js"></script>
+</body>
+</html>
